@@ -1,0 +1,665 @@
+{
+  "counts": {
+    "campaign_overlap": 0,
+    "case_overlap": 0,
+    "development_campaigns": 21,
+    "development_groups": 21,
+    "development_samples": 27,
+    "duplicate_group_overlap": 0,
+    "holdout_campaigns": 9,
+    "holdout_groups": 9,
+    "holdout_samples": 10,
+    "total_groups": 30,
+    "total_samples": 37
+  },
+  "coverage": {
+    "development": {
+      "analyzed_comparison_positive_cases": 2,
+      "campaign_count": 21,
+      "comparison_positive_cases": 6,
+      "creative_positive_cases": 6,
+      "empty_allocation_cases": 2,
+      "objective_distribution": {
+        "cost_per_outcome": 24,
+        "max_confirmed_outcomes": 1,
+        "net_value": 2
+      },
+      "primary_metric_status_distribution": {
+        "confirmed": 196
+      },
+      "proposed_comparison_positive_cases": 6,
+      "request_count": 27,
+      "secondary_metric_status_distribution": {
+        "confirmed": 150,
+        "pending": 46
+      },
+      "secondary_operator_distribution": {
+        "<=": 25,
+        ">=": 2
+      }
+    },
+    "holdout": {
+      "analyzed_comparison_positive_cases": 0,
+      "campaign_count": 9,
+      "comparison_positive_cases": 1,
+      "creative_positive_cases": 1,
+      "empty_allocation_cases": 0,
+      "objective_distribution": {
+        "cost_per_outcome": 10
+      },
+      "primary_metric_status_distribution": {
+        "confirmed": 74
+      },
+      "proposed_comparison_positive_cases": 1,
+      "request_count": 10,
+      "secondary_metric_status_distribution": {
+        "confirmed": 56,
+        "pending": 18
+      },
+      "secondary_operator_distribution": {
+        "<=": 8,
+        ">=": 2
+      }
+    }
+  },
+  "cross_campaign_links": [],
+  "development_case_ids": [
+    "case_01",
+    "case_02",
+    "case_03",
+    "case_04",
+    "case_05",
+    "case_06",
+    "case_08",
+    "case_09",
+    "case_12",
+    "case_13",
+    "case_14",
+    "case_17",
+    "case_19",
+    "case_20",
+    "case_21",
+    "case_22",
+    "case_23",
+    "case_24",
+    "case_27",
+    "case_28",
+    "case_29",
+    "case_31",
+    "case_32",
+    "case_33",
+    "case_34",
+    "case_636",
+    "case_637"
+  ],
+  "groups": [
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_03"
+      ],
+      "case_ids": [
+        "case_01",
+        "case_04",
+        "case_34"
+      ],
+      "group_id": "grp_01_209ecdb9c8",
+      "has_comparison": true,
+      "has_creative": true,
+      "link_reasons": [
+        "same_campaign:campaign_03"
+      ],
+      "size": 3,
+      "walkthrough_count": 1
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_01"
+      ],
+      "case_ids": [
+        "case_02"
+      ],
+      "group_id": "grp_02_014acd9473",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_02"
+      ],
+      "case_ids": [
+        "case_03"
+      ],
+      "group_id": "grp_03_9529b9475e",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_04"
+      ],
+      "case_ids": [
+        "case_05"
+      ],
+      "group_id": "grp_04_9e479d78e8",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_05"
+      ],
+      "case_ids": [
+        "case_06"
+      ],
+      "group_id": "grp_05_4377d122d5",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "holdout",
+      "campaign_ids": [
+        "campaign_06"
+      ],
+      "case_ids": [
+        "case_07"
+      ],
+      "group_id": "grp_06_b811f767b6",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_07"
+      ],
+      "case_ids": [
+        "case_08"
+      ],
+      "group_id": "grp_07_37edfcd0cd",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_08"
+      ],
+      "case_ids": [
+        "case_09"
+      ],
+      "group_id": "grp_08_9f9ba3366a",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "holdout",
+      "campaign_ids": [
+        "campaign_09"
+      ],
+      "case_ids": [
+        "case_10"
+      ],
+      "group_id": "grp_09_13a4cc24af",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "holdout",
+      "campaign_ids": [
+        "campaign_10"
+      ],
+      "case_ids": [
+        "case_11"
+      ],
+      "group_id": "grp_10_df29d59233",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_11"
+      ],
+      "case_ids": [
+        "case_12"
+      ],
+      "group_id": "grp_11_683f2c6e47",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_12"
+      ],
+      "case_ids": [
+        "case_13"
+      ],
+      "group_id": "grp_12_0f17a2b6bb",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_13"
+      ],
+      "case_ids": [
+        "case_14"
+      ],
+      "group_id": "grp_13_43641b6edc",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "holdout",
+      "campaign_ids": [
+        "campaign_14"
+      ],
+      "case_ids": [
+        "case_15"
+      ],
+      "group_id": "grp_14_c91b9ef714",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "holdout",
+      "campaign_ids": [
+        "campaign_15"
+      ],
+      "case_ids": [
+        "case_16"
+      ],
+      "group_id": "grp_15_163d6357c3",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_16"
+      ],
+      "case_ids": [
+        "case_17"
+      ],
+      "group_id": "grp_16_e3cc427796",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "holdout",
+      "campaign_ids": [
+        "campaign_17"
+      ],
+      "case_ids": [
+        "case_18",
+        "case_35"
+      ],
+      "group_id": "grp_17_f31348be28",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "same_campaign:campaign_17"
+      ],
+      "size": 2,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_18"
+      ],
+      "case_ids": [
+        "case_19"
+      ],
+      "group_id": "grp_18_7f82d043b9",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_19"
+      ],
+      "case_ids": [
+        "case_20",
+        "case_33"
+      ],
+      "group_id": "grp_19_2c71dcb864",
+      "has_comparison": true,
+      "has_creative": true,
+      "link_reasons": [
+        "same_campaign:campaign_19"
+      ],
+      "size": 2,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_20"
+      ],
+      "case_ids": [
+        "case_21"
+      ],
+      "group_id": "grp_20_528db20833",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_21"
+      ],
+      "case_ids": [
+        "case_22"
+      ],
+      "group_id": "grp_21_494bf8a891",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_22"
+      ],
+      "case_ids": [
+        "case_23",
+        "case_32"
+      ],
+      "group_id": "grp_22_f7f41f7dc6",
+      "has_comparison": true,
+      "has_creative": true,
+      "link_reasons": [
+        "same_campaign:campaign_22"
+      ],
+      "size": 2,
+      "walkthrough_count": 1
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_23"
+      ],
+      "case_ids": [
+        "case_24"
+      ],
+      "group_id": "grp_23_54f3bdafe7",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 1
+    },
+    {
+      "assigned_split": "holdout",
+      "campaign_ids": [
+        "campaign_24"
+      ],
+      "case_ids": [
+        "case_25"
+      ],
+      "group_id": "grp_24_b9fcc03cf0",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "holdout",
+      "campaign_ids": [
+        "campaign_25"
+      ],
+      "case_ids": [
+        "case_26"
+      ],
+      "group_id": "grp_25_bb51379fc1",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_26"
+      ],
+      "case_ids": [
+        "case_27"
+      ],
+      "group_id": "grp_26_84bbe5985e",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_27"
+      ],
+      "case_ids": [
+        "case_28"
+      ],
+      "group_id": "grp_27_1392ad9b47",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_28"
+      ],
+      "case_ids": [
+        "case_29"
+      ],
+      "group_id": "grp_28_787fa07f03",
+      "has_comparison": false,
+      "has_creative": false,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "holdout",
+      "campaign_ids": [
+        "campaign_29"
+      ],
+      "case_ids": [
+        "case_30"
+      ],
+      "group_id": "grp_29_878b3e21c7",
+      "has_comparison": true,
+      "has_creative": true,
+      "link_reasons": [
+        "singleton"
+      ],
+      "size": 1,
+      "walkthrough_count": 0
+    },
+    {
+      "assigned_split": "development",
+      "campaign_ids": [
+        "campaign_30"
+      ],
+      "case_ids": [
+        "case_31",
+        "case_636",
+        "case_637"
+      ],
+      "group_id": "grp_30_88c2f2986b",
+      "has_comparison": true,
+      "has_creative": true,
+      "link_reasons": [
+        "same_campaign:campaign_30"
+      ],
+      "size": 3,
+      "walkthrough_count": 2
+    }
+  ],
+  "holdout_case_ids": [
+    "case_07",
+    "case_10",
+    "case_11",
+    "case_15",
+    "case_16",
+    "case_18",
+    "case_25",
+    "case_26",
+    "case_30",
+    "case_35"
+  ],
+  "input_files": [
+    "sample_marketing_requests.csv",
+    "sample_output.csv",
+    "output.csv"
+  ],
+  "input_sha256": {
+    "output.csv": "cfe8af54c123f8acc3902d08bf20f2186167f2a21cc9b96ee3de0c6a50ab0268",
+    "sample_marketing_requests.csv": "a094dd534a3aac58dacd851c9ab3e5f04766c89a572e1c3ddc6f98d1ce3fa4d5",
+    "sample_output.csv": "5b960ed99295102ab2a8cfcbfe37ecf639c28edd82d2d781ffebb94ec52aa93c"
+  },
+  "limitations": [
+    "Prior exposure: Phase 0 already examined all 37 worked sample answers; this hold-out is a regression hold-out, not an unseen estimate of competition performance.",
+    "holdout split has 0 cases for sparse objective(s): max_confirmed_outcomes, net_value.",
+    "holdout split has 0 analyzed (completed) A/B comparison cases (both completed sample comparisons belong to Phase 0 walkthrough campaigns kept in development).",
+    "holdout split has 0 empty-allocation cases."
+  ],
+  "normalization_policy": {
+    "lowercase": true,
+    "ngram_size": 3,
+    "numeric_replacement_token": "<num>",
+    "short_text_rule": "exact_normalized_match_only_when_fewer_than_3_tokens",
+    "similarity_metric": "word_trigram_jaccard",
+    "similarity_threshold": 0.8,
+    "unicode": "NFKC",
+    "whitespace_collapsed": true
+  },
+  "policy_version": "1.0.0",
+  "prior_exposure_walkthrough_cases": [
+    "case_01",
+    "case_24",
+    "case_32",
+    "case_636",
+    "case_637"
+  ],
+  "seed": 20261213,
+  "target_counts": {
+    "development": 27,
+    "holdout": 10
+  }
+}
