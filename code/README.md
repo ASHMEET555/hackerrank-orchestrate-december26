@@ -6,7 +6,7 @@ Offline evaluation foundation and future multi-phase agent workspace for the Hac
 
 ## Current Development Phase
 
-**Phase 1 — Offline Evaluation Foundation (Complete, awaiting planner review).**
+**Phase 2 — Read-Only Evidence Layer & Offline Audit (Complete, awaiting planner review).**
 
 Implemented in Phase 1:
 - Strict sample input loader and cross-file validator (`code/evaluation/split.py`).
@@ -14,8 +14,13 @@ Implemented in Phase 1:
 - Offline 8-column field-level scorer, explanation rubric scaffold, and in-memory self-test harness (`code/evaluation/score.py`).
 - Automated `unittest` suite (`code/tests/test_phase1_*.py`), evaluation rubric (`code/evaluation/rubric.md`), and metrics ledger (`code/evaluation/metrics_history.md`).
 
+Implemented in Phase 2:
+- Strict read-only dataset loaders for CSV requests, Markdown briefs, 8 SQLite databases (`?mode=ro` via `Path.resolve().as_uri()`), and creative media / MP4 ISO BMFF timelines (`code/load/*.py`).
+- Pure cutoff/effective-date predicates, case-scoped provenance index, and `EvidenceStore(dataset_dir).get_case(case_id)` (`code/context/{cutoff,provenance,case}.py`).
+- Independent raw-input reconciler and single-case inspector (`code/evaluation/audit.py`) plus Phase 2 `unittest` suite (`code/tests/test_phase2_*.py`).
+
 Planned for later phases (NOT implemented yet):
-- Phase 2+: SQLite evidence retrieval, cutoff filtering, metric/arm reconstruction, optimization, multimodal media grounding, runtime agent loop (`code/main.py`), runtime prompts (`code/prompts/`), and production `output.csv` generation.
+- Phase 3+: Metric/arm reconstruction, optimization, multimodal media grounding, runtime agent loop (`code/main.py`), runtime prompts (`code/prompts/`), and production `output.csv` generation.
 
 ## Supported Python Version
 
@@ -30,10 +35,13 @@ code/
   .env.example                    # Planned API key names (empty; not required in Phase 1)
   main.py                         # Reserved for Phase 6 runtime entry point
   phase0/                         # Preserved Phase 0 read-only profiling scripts
+  load/                           # Phase 2 read-only CSV, brief, SQLite, and media/MP4 loaders
+  context/                        # Phase 2 cutoff predicates, case-scoped provenance, EvidenceStore
   evaluation/
     split.py                      # Sample validation, connected grouping, split freeze & verify
     split.json                    # Frozen 27/10 development/hold-out manifest
     score.py                      # Offline 8-column field-level scorer & self-test runner
+    audit.py                      # Phase 2 independent all-inputs audit & single-case inspector
     rubric.md                     # Evaluation definitions, matching keys, and regression rule
     metrics_history.md            # Permanent development metrics ledger
     main.py                       # Reserved placeholder
@@ -43,6 +51,9 @@ code/
     test_phase1_split.py          # Grouping, splitting, freeze protection, and manifest tests
     test_phase1_validation.py     # CSV header, JSON shape, strict type, and null-vs-zero tests
     test_phase1_score.py          # Field-level scoring, corruption, and batch reliability tests
+    test_phase2_load.py           # Phase 2 loader, CSV strictness, URI escaping, and media tests
+    test_phase2_context.py        # Phase 2 cutoff, provenance, peer, and spend-integrity tests
+    test_phase2_audit.py          # Phase 2 audit reconciliation, corruption, and smoke tests
 ```
 
 ## Required Input Files
@@ -115,7 +126,30 @@ python -m unittest discover -s code/tests -p "test_phase1*.py" -v
 ```bash
 python code/evaluation/score.py --candidate <path_to_candidate.csv> --split dev
 ```
-(No candidate CSV is generated in Phase 1.)
+(No candidate CSV is generated in Phases 1–2.)
+
+## Implemented Phase 2 Commands
+
+Run every command from the **repository root** (stdlib-only, zero API calls, read-only against `dataset/`):
+
+### 1. Run the independent all-inputs evidence audit
+```bash
+python code/evaluation/audit.py --all-inputs
+```
+- **Expected output:** Prints `=== PHASE 2 ALL-INPUTS AUDIT: PASS ===`, expected vs observed counts across all `537` requests, `30` briefs, `88` media files, visible/late/future totals, reconciled historical spend (`$1,082,927.31`), peer visibility, and raw-record findings for the three Phase 0 caveats. Exits `0` with `0` leaks and `0` over-filtered cases.
+
+### 2. Inspect a single case's cutoff-filtered evidence
+```bash
+python code/evaluation/audit.py --case-id case_01
+```
+- **Expected output:** Prints the structured `CaseEvidence` summary for `case_01` (eligible scopes, visible deliveries, active/future limits, comparisons, video segments, visible peers, flags, and authorized provenance IDs) and exits `0`.
+
+### 3. Run the Phase 2 and combined Phase 1+2 test suites
+```bash
+python -m unittest discover -s code/tests -p "test_phase2*.py" -v
+python -m unittest discover -s code/tests -p "test_phase*.py" -v
+```
+- **Expected output:** Exits with `OK` and code `0`. See `code/evaluation/metrics_history.md` for recorded test counts.
 
 ## Known Limitations
 
