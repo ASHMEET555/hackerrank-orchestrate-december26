@@ -67,5 +67,14 @@ Permanent append-only engineering log of evaluation milestones and model/prompt 
     - Fault controls: `5/5` PASS (`fault_1_outage`, `fault_2_two_malformed`, `fault_3_stale_handle`, `fault_4_foreign_citation`, `fault_5_interrupted_resume`) + clean `positive_control` PASS.
     - Usage: `82` reasoning calls (`0` media calls succeeded — note `inspect_creative` calls hit invalid-interval errors on `Qwen3-1.7B` when passing equal start/end timestamps), `189,968` input tokens, `16,691` output tokens, `$0.000000` API cost.
   - Hold-out, full-agent semantic accuracy, and 500-case scored performance remain **unmeasured** (deferred to Phase 7). Decision: **KEEP** for Phase 7 evaluation.
+- **Phase 7 Independent Evaluation, Ablations & Review (2026-12-13):**
+  - Frozen manifest SHA-256: `ff3769c5e3b4b58eb007215655620bdfad8c047c4374cb01dc1bf0c71806fecf` (`match=True`).
+  - Gate command `python code/evaluation/run.py --samples --ablate --review` (exit `0`, zero GPU calls):
+    - **Dev (`27/27` present, `0` fallbacks, `0` hard violations):** `alloc_exact=27/27 (100.0%)`, `balanced=27/27`, `feasible=27/27`, `p_status=1.0`, `s_status=1.0`, `meets_limit=1.0`, `comp_status=0.75`, `ev_f1=0.6358`, `rubric=65/108 (60.2%)`, `ungrounded_cre=0`.
+    - **Hold-out (`0/10` present):** `PENDING` (not yet generated; requires `python code/main.py --split holdout --trace` when GPU is free).
+    - **Ablations:** fixed observation-only baseline feasible `27/27` vs active agent `27/27`; completed media calls `0`, failed media calls `5` (equal `start_ms==end_ms` interval calls from `Qwen3-1.7B`); fresh-repeat variance `unmeasured`.
+    - **Artifacts generated:** `code/evaluation/failures.md`, `code/evaluation/comparison.md`, `code/evaluation/review_packet.md` (manual review explicitly `UNREVIEWED`).
+  - Phase 7 control tests (`test_phase7_evaluation.py`): `2/2` `OK` (all 8 negative controls + all 3 positive controls pass through real checker code).
+  - Remaining defects for Phase 7/8 follow-up: (1) generate 10-case hold-out run when GPU is free; (2) improve `comp_status` (`0.75`), `ev_f1` (`0.6358`), `rubric` (`65/108`), and `inspect_creative` interval prompting (`0` completed / `5` failed media calls); (3) complete manual review in `review_packet.md`. Scored 500-case accuracy remains unmeasured.
 
 - Independent Phase 5 review: selected qwen3_vl:uniform_frames. Actual live facts 23/25 (92%), timed 8/9 (88.9%), invented audio 0, negatives 5/5, sampled GPU 2627 MiB, response average 3964ms excluding load/coarse/audio. Targeted 21/25 and 5/9 fails, retained as experimental. Prompt observe.v2.frame_evidence; extraction phase5.extract.v2.fullspan8; manifest v3 unchanged. Cache replay reproduced selected gate. Full suite 102/102, split hash unchanged, external calls 0, API cost $0.00. See phase5_review.md for misses and scope.

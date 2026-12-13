@@ -210,6 +210,17 @@ $env:MEDIA_PILOT_MAX_USD = "1.00"
    python -m unittest discover -s code/tests -p "test_phase6*.py" -v
    ```
 
+### Phase 7 Commands (Independent Evaluation, Ablations & Review)
+1. **Run end-to-end sample evaluation, deterministic ablations, and review packet generation (offline over saved runs):**
+   ```bash
+   python code/evaluation/run.py --samples --ablate --review
+   ```
+   - Outputs `code/evaluation/failures.md`, `code/evaluation/comparison.md`, and `code/evaluation/review_packet.md`.
+2. **Run Phase 7 independent negative/positive control tests:**
+   ```bash
+   python -m unittest discover -s code/tests -p "test_phase7*.py" -v
+   ```
+
 ## Known Limitations
 
 - **Prior exposure:** All 37 worked sample rows were inspected in Phase 0; the 10-case hold-out is a regression hold-out, not an unseen benchmark.
