@@ -631,6 +631,7 @@ class LocalReasoningAdapter:
         system_prompt: str,
         user_prompt: str,
         json_schema: dict[str, Any],
+        temperature: float = 0.0,
     ) -> ProviderCallResponse:
         mfile, _ = _resolve_artifact_paths("qwen3_reasoning")
         mgr = LlamaCppServerManager.acquire(model_path=mfile, projector_path=None, ctx_size=self.ctx_size, n_gpu_layers=99)
@@ -640,8 +641,9 @@ class LocalReasoningAdapter:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            "temperature": 0.0,
+            "temperature": temperature,
             "max_tokens": self.max_output_tokens,
+            "chat_template_kwargs": {"enable_thinking": False},
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {"name": "reasoning_response", "strict": True, "schema": json_schema},
