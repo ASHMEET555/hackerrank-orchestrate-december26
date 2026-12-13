@@ -1,6 +1,6 @@
 # Campaign allocation agent · implementation plan
 
-**Current job · Phase 5 local replacement.** Preserve accepted Phases 1–4 and the frozen evaluation split. Replace default cloud media inference with quantized local vision and audio, measure the actual pilot, and stop before investigator integration. No scored submission files in this job.
+**Current job · Phase 6 investigator integration.** Preserve accepted Phases 1–5 and the frozen evaluation split. Integrate the selected Qwen3-VL uniform-frame route, local audio services, reasoning tool loop, policy verification, writer and resumable development run. Stop before Phase 7 scoring or scored submission generation. The self-contained assignment is notes/PHASE6_CODER_PROMPT.md.
 
 **Architecture decision.** One investigator chooses what evidence to inspect. It reuses local visual and audio observations and can ask for a closer look. Python retrieves every relevant option, computes feasible allocations and verifies the recommendation. The investigator explains the strongest alternative and what would change the decision. Quantized local media is the starting route, optional Groq GPT-OSS 20B supplies reasoning and local Qwen3-1.7B is the reasoning fallback. The pilot determines which configuration earns a place in the full run.
 
@@ -157,7 +157,7 @@ Strict schemas use required fields with explicit nullable values and reject extr
 | Job | First choice | When to use another route |
 |---|---|---|
 | Investigation, tool selection and structured recommendation | Groq `openai/gpt-oss-20b`, text only, when configured | Fully local `ggml-org/Qwen3-1.7B-GGUF` Q4_K_M. Optional `openai/gpt-oss-120b` only after measured benefit. Fix provider during a case and schema repair. |
-| Images and video | [LiquidAI/LFM3-VL-2B-GGUF](https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF) Q4_K_M with matching visual projector | Compare [Qwen/Qwen3-VL-2B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF) Q4_K_M on identical probes. First choice favors memory efficiency. Task superiority remains unmeasured. |
+| Images and video | [Qwen/Qwen3-VL-2B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF) Q4_K_M, uniform frames, eight-frame batch and 8192 context | Independent Phase 5 live review passed 23/25 facts and 8/9 timed cues, with zero invented audio and 5/5 negatives. LFM3 visual baseline and targeted route did not pass. Keep them experimental. |
 | Speech, sounds and audio questions | [LiquidAI/LFM3-Audio-2B-GGUF](https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF) Q4_K_M with matching audio projector, text output only | [Systran/faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small) CPU INT8 for multilingual timestamped speech. Whisper cannot certify sounds or music. Missing language support stays explicit. |
 | Optional cloud media | Existing Gemini `gemini-4-hydrogen` and Groq `qwen/qwen3.8-27b` plus `whisper-large-v3-turbo` | Explicit opt-in only with access, permission and budget. No automatic paid failover. Preserve caches, uncertain charges and Gemini quota findings. |
 
@@ -258,4 +258,4 @@ After coding sessions close, follow [agent_trace_instructions.md](agent_trace_in
 | Scoring | Apply the December contract plus participant restrictions. Keep engineering checks separate from competition scoring. | Revisit if an official rubric clarifies tolerances or verdict vocabulary. |
 | True ties | Follow explicit preferences, then use a stable order for equivalent options and log the tie. | Review if a new request identifies a reason to split. |
 
-**Next review** — inspect the local Phase 5 runtime, downloaded artifact manifest, source-grounded observations, independent pilot scores, memory usage and recovery. Phase 6 starts after that gate passes.
+**Next review** — inspect Phase 6 live tool paths, canonical policy integration, evidence claims, 27-row development coverage, five fault controls and resumable writer. Phase 7 starts after that gate passes. Phase 5 residual misses remain recorded in code/evaluation/phase5_review.md.

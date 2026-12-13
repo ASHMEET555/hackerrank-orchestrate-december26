@@ -198,6 +198,18 @@ $env:MEDIA_PILOT_MAX_USD = "1.00"
    python -m unittest discover -s code/tests -p "test_phase5*.py" -v
    ```
 
+### Phase 6 Commands (Investigator Agent)
+1. **Run 27-case frozen development batch with traces and 5-scenario fault controls (local `Qwen3-1.7B` + `Qwen3-VL-2B`, zero API spend):**
+   ```bash
+   python code/main.py --split dev --trace --fault-tests
+   ```
+   - Supports `--case <case_id>` for single-case smoke tests, `--resume` to reuse validated case checkpoints, `--output <path>`, and `--reasoning-provider local|groq`.
+   - Default dev output: `code/evaluation/runs/phase6/dev.csv` (untracked; never writes root `output.csv`).
+2. **Run Phase 6 offline contract & fault tests:**
+   ```bash
+   python -m unittest discover -s code/tests -p "test_phase6*.py" -v
+   ```
+
 ## Known Limitations
 
 - **Prior exposure:** All 37 worked sample rows were inspected in Phase 0; the 10-case hold-out is a regression hold-out, not an unseen benchmark.
