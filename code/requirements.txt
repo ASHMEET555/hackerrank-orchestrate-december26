@@ -1,4 +1,7 @@
-# Phase 1 (offline evaluation foundation) uses the Python standard library only.
-# No third-party packages are required to freeze/verify splits, run scorer
-# self-tests, or execute the Phase 1 unittest suite.
-# Provider SDKs and media libraries will be added only in the later phases that use them.
+# Phase 5 tested dependencies (Python 3.13.2; Phases 1-4 remain stdlib-only)
+google-genai>=2.33.0
+Pillow>=11.0.0
+av>=14.0.0
+httpx>=0.27.0
+faster-whisper>=1.2.1
+huggingface_hub>=0.36.0

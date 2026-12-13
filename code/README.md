@@ -151,6 +151,53 @@ python -m unittest discover -s code/tests -p "test_phase*.py" -v
 ```
 - **Expected output:** Exits with `OK` and code `0`. See `code/evaluation/metrics_history.md` for recorded test counts.
 
+## Implemented Phase 5 Commands (Creative Evidence Grounding)
+
+Phase 5 adds real local decoding (`Pillow` for full-pixel JPEG/PNG decoding, `PyAV`/`av` with bundled FFmpeg libraries for real MP4 video + audio stream probing and frame/WAV extraction), a versioned observation prompt (`code/prompts/observe.md`), a `google-genai` adapter pinned to `gemini-4-hydrogen` (`code/providers/gemini.py`), durable SHA-256 observation caching with cross-case citation rebinding (`code/providers/cache.py`), append-only usage/budget tracking (`code/providers/usage.py`), atomic checkpointing (`code/providers/checkpoint.py`), and `code/evaluation/media_pilot.py`.
+
+### Decoder & Dependency Setup
+Install tested Phase 5 dependencies inside your virtual environment:
+```bash
+pip install -r code/requirements.txt
+```
+(`PyAV` ships prebuilt FFmpeg libraries on Windows/Linux/macOS, so no separate system `ffmpeg` binary is required.)
+
+### Safe API Key, Local Runtime & Budget Configuration
+Never commit `.env` files, `models/`, or secrets. See `code/.env.example` for placeholder variable names. Phase 5 defaults to **local inference** (`MEDIA_PROVIDER=local`, `REASONING_PROVIDER=local`) using `llama.cpp` CUDA (`models/runtime/llama.cpp/llama-server.exe`) and CPU `INT8` `faster-whisper-small`, requiring zero external API keys or spend.
+
+**Optional Cloud Overrides (Windows PowerShell):**
+```powershell
+$env:GEMINI_API_KEY = "<your-key>"
+$env:MEDIA_EXTERNAL_ALLOWED = "true"
+$env:MEDIA_PILOT_MAX_USD = "1.00"
+```
+
+### Phase 5 Commands
+1. **Local structural media inventory (offline, zero API calls — 60 JPEGs, 28 MP4s, 594 segments):**
+   ```bash
+   python code/evaluation/media_pilot.py --inventory-only
+   ```
+2. **Verify local CUDA `llama-server.exe` and all 5 pinned model weights (`lfm3_vl`, `qwen3_vl`, `lfm3_audio`, `whisper_small`, `qwen3_reasoning`):**
+   ```bash
+   python code/evaluation/media_pilot.py --prepare-models --provider local
+   ```
+3. **Run live uncached local smoke test (image OCR, video cue, Whisper ASR, silent abstention, `Qwen3-1.7B` JSON):**
+   ```bash
+   python code/evaluation/media_pilot.py --smoke --provider local
+   ```
+4. **Verify and hash the locked 25-probe evaluation manifest (`phase5.probes.v3`):**
+   ```bash
+   python code/evaluation/media_pilot.py --prepare-manifest
+   ```
+5. **Run local multi-model pilot comparison (`lfm3_vl` vs `qwen3_vl` + `faster-whisper-small` + `lfm3_audio`):**
+   ```bash
+   python code/evaluation/media_pilot.py --split dev --compare --provider local
+   ```
+6. **Run Phase 5 offline tests (zero credentials, GPU, or network required):**
+   ```bash
+   python -m unittest discover -s code/tests -p "test_phase5*.py" -v
+   ```
+
 ## Known Limitations
 
 - **Prior exposure:** All 37 worked sample rows were inspected in Phase 0; the 10-case hold-out is a regression hold-out, not an unseen benchmark.
@@ -158,6 +205,17 @@ python -m unittest discover -s code/tests -p "test_phase*.py" -v
 - **Unverified properties in Phase 1:** Database existence of evidence IDs, cutoff compliance, raw metric recalculation, independent plan feasibility, visual/video creative grounding, causal A/B validity, and semantic rationale grading are explicitly marked unverified/unreviewed until Phases 2–7.
 
 ## Troubleshooting
+
+### Selected Phase 5 route after independent live review
+
+Use `qwen3_vl` with `uniform_frames`, eight-frame batches and an 8192-token context. The actual reviewed run achieved 23/25 facts (92%), 8/9 timed cues (88.9%), zero invented audio claims and 5/5 negatives, with sampled GPU usage up to 2627 MiB. Targeted inspection remains experimental because two responses were truncated and its aggregate did not pass. LFM3 visual baseline also did not pass. These are development pilot measurements, not full-agent accuracy.
+
+```text
+python code/evaluation/media_pilot.py --split dev --compare --provider local --local-candidates qwen3_vl --local-routes uniform_frames
+python code/evaluation/media_pilot.py --split dev --compare --provider local --local-candidates qwen3_vl --local-routes uniform_frames --replay code/evaluation/.local_pilot_cache/obs_cache
+```
+
+Replay never starts a visual or audio model on a missing entry. Missing entries stay incomplete. Local audio inference is available to the agent through `media.audio.inspect_local_audio`, independently of evaluator imports. API usage is zero. Prompt and extraction versions invalidate older observations. Cache replay latency and VRAM figures of zero do not describe cold inference.
 
 - **`Refusing to overwrite conflicting frozen manifest`:** An existing `code/evaluation/split.json` differs from the recomputed split (different seed, policy, or modified input CSV). Do not overwrite silently; inspect `git status` and input SHA-256 hashes.
 - **`Input fingerprint drift detected`:** One of `dataset/sample_marketing_requests.csv`, `dataset/sample_output.csv`, or `dataset/output.csv` was modified (including line-ending changes). Restore the unmodified kickoff file.
